@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Özür Dilerim ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to bottom right, #ffafbd, #ffc3a0);
+            text-align: center;
+            overflow: hidden;
+        }
+        h1 {
+            font-size: 3em;
+            margin-top: 20vh;
+            color: white;
+            animation: fadeIn 2s ease-in-out;
+        }
+        p {
+            font-size: 1.5em;
+            color: white;
+            max-width: 80%;
+            margin: 20px auto;
+            animation: fadeIn 3s ease-in-out;
+        }
+        button {
+            background: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 30px;
+            cursor: pointer;
+            margin: 20px;
+            position: relative;
+        }
+        @keyframes fadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+        .heart {
+            position: absolute;
+            font-size: 24px;
+            animation: fall linear infinite;
+            color: red;
+        }
+        @keyframes fall {
+            to {transform: translateY(100vh);}
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Özür Dilerim ❤️</h1>
+    <p>Seni kırmak istemedim... Lütfen beni affet. Sensiz olmak çok zor. ❤️</p>
+    <button onclick="showHearts()">Beni Affet</button>
+    <button id="noButton">Hayır</button>
+
+    <!-- YouTube arka plan müziği -->
+    <iframe width="0" height="0" style="visibility:hidden;"
+      src="https://www.youtube.com/embed/G1NHqZFbEc0?autoplay=1&loop=1&playlist=G1NHqZFbEc0"
+      frameborder="0" allow="autoplay; encrypted-media" allowfullscreen>
+    </iframe>
+
+    <script>
+        // Kalpler
+        function showHearts() {
+            for (let i = 0; i < 20; i++) {
+                let heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                document.body.appendChild(heart);
+                setTimeout(() => { heart.remove(); }, 5000);
+            }
+        }
+
+        // Hayır butonu hareketi
+        const noButton = document.getElementById('noButton');
+        noButton.addEventListener('mouseenter', () => {
+            const x = Math.random() * (window.innerWidth - noButton.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noButton.offsetHeight);
+            noButton.style.position = 'absolute';
+            noButton.style.left = x + 'px';
+            noButton.style.top = y + 'px';
+        });
+    </script>
+
+</body>
+</html>
